@@ -1,0 +1,25 @@
+2025-05-06 09:00:01,123 [INFO] flask-app - Health check OK
+2025-05-06 09:01:44,210 [INFO] flask-app - Users endpoint called
+2025-05-06 09:02:10,301 [INFO] flask-app - Divide called: 10 / 5
+2025-05-06 09:02:10,302 [INFO] flask-app - Result: 2.0
+2025-05-06 09:03:55,441 [INFO] flask-app - Health check OK
+2025-05-06 09:05:12,009 [INFO] flask-app - Divide called: 100 / 4
+2025-05-06 09:05:12,010 [INFO] flask-app - Result: 25.0
+2025-05-06 09:07:33,881 [WARNING] flask-app - Slow response detected on /users (412ms)
+2025-05-06 09:09:00,100 [INFO] flask-app - Divide called: 10 / 0
+2025-05-06 09:09:00,101 [ERROR] flask-app - ZeroDivisionError on /divide endpoint | numerator=10 denominator=0 | error=division by zero
+Traceback (most recent call last):
+  File "/app/sample_repo/app.py", line 34, in divide
+    result = numerator / denominator
+ZeroDivisionError: division by zero
+2025-05-06 09:09:00,105 [INFO] werkzeug - 127.0.0.1 - - "GET /divide?n=10&d=0 HTTP/1.1" 500 -
+2025-05-06 09:09:15,320 [INFO] flask-app - Divide called: 20 / 0
+2025-05-06 09:09:15,321 [ERROR] flask-app - ZeroDivisionError on /divide endpoint | numerator=20 denominator=0 | error=division by zero
+Traceback (most recent call last):
+  File "/app/sample_repo/app.py", line 34, in divide
+    result = numerator / denominator
+ZeroDivisionError: division by zero
+2025-05-06 09:09:15,325 [INFO] werkzeug - 127.0.0.1 - - "GET /divide?n=20&d=0 HTTP/1.1" 500 -
+2025-05-06 09:10:01,004 [ERROR] flask-app - ZeroDivisionError on /divide endpoint | numerator=10 denominator=0 | error=division by zero
+2025-05-06 09:10:44,890 [CRITICAL] flask-app - 3 consecutive failures on /divide — circuit breaker may activate
+2025-05-06 09:11:00,001 [INFO] flask-app - Health check OK
